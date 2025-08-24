@@ -1,11 +1,12 @@
 import "../globals.css"
 import {SafeAreaView} from 'react-native-safe-area-context'
-import {FlatList, Pressable, Text, TouchableOpacity, View} from 'react-native';
+import {Button, FlatList, Pressable, Text, TouchableOpacity, View} from 'react-native';
 import {images, offers} from "@/constants";
 import {Fragment} from "react";
 import {Image} from "react-native";
 import cn from "clsx"
 import CartButton from "@/components/CartButton";
+import * as Sentry from '@sentry/react-native'
 
 export default function index() {
     return (
@@ -59,6 +60,16 @@ export default function index() {
                         <CartButton />
                     </View>
                 )}
+                ListFooterComponent={() => (
+                    <Button
+                        title="Try!"
+                        onPress={() => {
+                            Sentry.captureException(new Error("First error"));
+                        }}
+                    />
+                )}
+
+
             />
 
         </SafeAreaView>
